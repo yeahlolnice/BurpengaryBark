@@ -1,0 +1,21 @@
+<script>
+ document.addEventListener("DOMContentLoaded", function () {
+   function updateRecaptchaSize() {
+     // Select all elements with the `data-size` attribute
+     const recaptcha = document.querySelector(".captcha");
+
+     if (recaptcha) {
+       const isMobile = window.matchMedia("(max-width: 767px)").matches; // Adjust breakpoint as needed
+
+       // Update each reCAPTCHA's data-size attribute
+       recaptcha.setAttribute("data-size", isMobile ? "compact" : "normal");
+     }
+   }
+
+   // Run on load
+   updateRecaptchaSize();
+
+   // Run on resize
+   window.addEventListener("resize", updateRecaptchaSize);
+ });
+</script>

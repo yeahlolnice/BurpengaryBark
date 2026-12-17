@@ -1,0 +1,484 @@
+/* Burpengary Bark — consolidated main.css */
+
+/* ========== Theme Tokens ========== */
+:root {
+  --bg: #0b0f0c;
+  --card: #111815;
+  --muted: #a8b3ad;
+  --text: #f2f6f4;
+  --accent: #7bd389;
+  --accent2: #ffd36b;
+  --border: rgba(255, 255, 255, .10);
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  --radius: 18px;
+  --max: 1100px;
+}
+
+/* ========== Base / Reset-ish ========== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background:
+    radial-gradient(1200px 600px at 20% 0%, rgba(123, 211, 137, .18), transparent 55%),
+    radial-gradient(900px 500px at 90% 10%, rgba(255, 211, 107, .12), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+/* ========== Layout Helpers ========== */
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.section-wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+section {
+  padding: 18px 24px;
+}
+
+/* Shared “surface” styling (cards/panels) */
+.hero-card,
+.card,
+.faq {
+  border: 1px solid var(--border);
+  background: rgba(17, 24, 21, .72);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ========== Header / Nav ========== */
+.header-content {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  background: rgba(11, 15, 12, .65);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.nav-list {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.nav-list a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Toggle button */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 24px;
+  cursor: pointer;
+  color: white;
+}
+
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+.logo-wrapper{
+  background-image: url('/content/images/BBLogo192x192.png');
+  background-size: contain;
+  width: 100px;
+  height: 100px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.nav a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, .06);
+}
+
+.cta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ========== Buttons ========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, .06);
+  text-decoration: none;
+  font-weight: 800;
+  color: var(--text);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .22);
+  transition: transform .08s ease, background .2s ease, border-color .2s ease;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, .10);
+  border-color: rgba(255, 255, 255, .18);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn.primary {
+  background: linear-gradient(145deg, rgba(123, 211, 137, .28), rgba(123, 211, 137, .14));
+  border-color: rgba(123, 211, 137, .35);
+}
+
+.btn.secondary {
+  background: linear-gradient(145deg, rgba(255, 211, 107, .22), rgba(255, 211, 107, .10));
+  border-color: rgba(255, 211, 107, .35);
+}
+
+/* ========== Hero ========== */
+.hero {
+  padding: 34px 24px 10px;
+}
+
+.grid-hero {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: stretch;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.hero-card {
+  padding: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+.kicker {
+  color: var(--accent);
+  font-weight: 900;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.05;
+}
+
+.lead {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 15.5px;
+  max-width: 60ch;
+}
+
+.badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.badge {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, .06);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 12.5px;
+}
+
+.badge strong {
+  color: var(--accent2);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.hero-side {
+  display: grid;
+  gap: 14px;
+}
+
+.info {
+  display: grid;
+  gap: 10px;
+}
+
+.info .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.info .row span {
+  color: var(--text);
+  font-weight: 900;
+}
+
+.note {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ========== Sections / Cards ========== */
+.section-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 6px 0 14px;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: .2px;
+}
+
+.section-title p {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+}
+
+.thumb {
+  height: 120px;
+  background: linear-gradient(145deg, rgba(123, 211, 137, .16), rgba(255, 211, 107, .12));
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 1);
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  font-size: 12px;
+  text-shadow: black 0 0 10px;
+}
+.thumb.forest {
+    background-image: url(/content/images/UteWithMulch1.png);
+    background-size: cover;
+    background-position: 0px -44px;
+}
+.thumb.hardwood {
+    background-image: url(/content/images/UteWithMulch2.png);
+    background-size: cover;
+    background-position: 0px -44px;
+}
+.thumb.pine {
+    background-image: url(/content/images/UteWithMulch3.png);
+    background-size: cover;
+    background-position: 0px -44px;
+}
+.thumb.firewood {
+  background-image: url(/content/images/BobcatFirewood.png);
+  background-size: cover;
+  background-position: 0px -389px
+}
+.thumb.bundles {
+  background-image: url(/content/images/FirewoodUte.png);
+  background-size: cover;
+  background-position: 0px -208px
+}
+
+
+.card-body {
+  padding: 14px 14px 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.pill {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, .06);
+  color: var(--text);
+}
+
+.pill.accent {
+  border-color: rgba(123, 211, 137, .35);
+  background: rgba(123, 211, 137, .16);
+}
+
+.pill.gold {
+  border-color: rgba(255, 211, 107, .35);
+  background: rgba(255, 211, 107, .14);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 12px 0;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ========== FAQ ========== */
+.faq {
+  padding: 16px;
+}
+
+details {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .06);
+  padding: 12px;
+  margin: 10px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 900;
+  outline: none;
+}
+
+details p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ========== Footer ========== */
+footer {
+  padding: 26px 24px 90px;
+  color: var(--muted);
+}
+
+footer .foot {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  font-weight: 600;
+}
+
+/* ========== Sticky Mobile Inquiry Bar ========== */
+.stickybar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: rgba(11, 15, 12, .78);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 10px 12px;
+}
+
+.stickybar .inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stickybar .mini {
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 12.5px;
+}
+
+.stickybar .actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
